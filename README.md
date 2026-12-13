@@ -13,6 +13,8 @@ native HTML with a small dark theme on top. Published with GitHub Pages.
 │   └── theme.css               # dark colour scheme (CSS custom properties)
 ├── js/
 │   └── title-ticker.js         # scrolling random messages in the document title
+├── scripts/
+│   └── update-repos.py         # fills the page with the most-starred repos
 ├── img/
 │   ├── favicon.ico             # site icon
 │   ├── lol.gif                 # shown in the "...lol" box
@@ -40,10 +42,17 @@ Then open <http://localhost:8000/>.
 
 ## Deployment
 
-`.github/workflows/static.yml` deploys the repository root to GitHub Pages on every push.
-Before uploading, it queries the GitHub API and replaces the placeholders `__PUBLIC_REPOS__`
-and `__FOLLOWERS__` in `index.html` with the live profile numbers — keep those placeholders
-in the markup if you edit the stats table.
+`.github/workflows/static.yml` deploys the repository root to GitHub Pages on every push,
+schedule, or manual run. Before uploading, it queries the GitHub API and replaces the
+placeholders `__PUBLIC_REPOS__` and `__FOLLOWERS__` in `index.html` with live profile
+numbers — keep those placeholders in the markup if you edit the stats table.
+
+The same workflow runs `scripts/update-repos.py` on every build. It fetches
+`reports/repos.json` from [sitemapping](https://github.com/havaianasdestruido/sitemapping),
+which refreshes its report daily, sorts the public repositories by star count, and places
+the top 10 into the marked region in `index.html`. Set `TOP_REPOS` to change the number;
+the workflow currently sets it to 10. The generated page lists repository name, stars,
+language, and description.
 
 ## License
 

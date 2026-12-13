@@ -55,6 +55,12 @@ jobs:
             -e "s|__PUBLIC_REPOS__|$PUBLIC_REPOS|g" \
             -e "s|__FOLLOWERS__|$FOLLOWERS|g" \
             index.html
+
+      - name: Update most-starred repositories
+        env:
+          TOP_REPOS: "10"
+        run: python3 scripts/update-repos.py
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
