@@ -6,7 +6,8 @@ on:
   push:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"
+    # Runs after sitemapping's daily report (00:00 UTC) so the repo list is fresh.
+    - cron: "30 0 * * *"
 
 permissions:
   contents: read
@@ -55,6 +56,26 @@ jobs:
             -e "s|__PUBLIC_REPOS__|$PUBLIC_REPOS|g" \
             -e "s|__FOLLOWERS__|$FOLLOWERS|g" \
             index.html
+
+      - name: Build most-starred repo list from sitemapping
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_LIMIT: "10"
+        run: |
+          set -euo pipefail
+
+          # The sitemapping repo publishes a fresh repo report daily
+          # (reports/repos.json); this page lists the most-starred repos
+          # from that report, regenerated on every build.
+          curl --fail-with-body --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/havaianasdestruido/sitemapping/contents/reports/repos.json \
+            | jq -r '.content' | base64 --decode > repos.json
+
+          python3 scripts/build_repos.py repos.json index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
