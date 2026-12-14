@@ -45,6 +45,58 @@ code {
     color: #ffffd8;
 }
 
+/* Buttons ("Details", "✕ Close") match the dark theme instead of the
+   browser's default light-grey control. */
+button {
+    background-color: #2b261e;
+    border: 1px solid #928265;
+    border-radius: 0;
+    color: #ffffd8;
+    cursor: pointer;
+    font: inherit;
+    padding: 2px 10px;
+}
+
+button:hover {
+    background-color: #5b513f;
+}
+
+button:active {
+    background-color: #928265;
+    color: #231f18;
+}
+
+button:focus {
+    outline: 1px dotted #ffffd8;
+    outline-offset: 1px;
+}
+
+/* The generated repositories table: a definite width so the column
+   percentage hints actually hold, cell padding so neighbouring columns
+   never collide (the long "WindowsMovieMakerDecomp" name used to run
+   straight into the Language column), and safe wrapping for any future
+   repository name longer than its column. */
+table.repo-list {
+    width: 100%;
+}
+
+table.repo-list th,
+table.repo-list td {
+    padding: 3px 0;
+    vertical-align: top;
+}
+
+/* Gap after every column except the last, so neighbouring cells never
+   touch while the Description column keeps its full width. */
+table.repo-list th:not(:last-child),
+table.repo-list td:not(:last-child) {
+    padding-right: 10px;
+}
+
+table.repo-list code {
+    word-wrap: break-word;
+}
+
 /* The small ES5 dialog fallback uses only CSS understood by IE11. */
 .legacy-popover {
     background-color: #2b261e;
@@ -62,11 +114,35 @@ code {
     z-index: 1000;
 }
 
-.legacy-popover table,
-.legacy-popover td {
+/* Only the popover's own frame table is stretched to fill the box. The
+   generated fact table inside it keeps a natural, unsquashed layout —
+   previously every <td> was forced to width: 100%, which crushed the
+   label column and wrapped "Open issues" onto two lines. */
+.legacy-popover .popover-frame {
+    width: 100%;
+}
+
+.legacy-popover .popover-frame > tbody > tr > td {
     box-sizing: border-box;
     max-width: 100%;
     width: 100%;
+    word-wrap: break-word;
+}
+
+.legacy-popover table.popover-details {
+    width: auto;
+}
+
+.legacy-popover table.popover-details th {
+    padding: 1px 14px 1px 0;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.legacy-popover table.popover-details td {
+    padding: 1px 0;
+    vertical-align: top;
+    width: auto;
     word-wrap: break-word;
 }
 
