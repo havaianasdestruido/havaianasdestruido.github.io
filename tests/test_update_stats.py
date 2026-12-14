@@ -154,6 +154,13 @@ class RenderTests(unittest.TestCase):
         popovers = update_stats.render_popovers(self.top)
         self.assertIn("JordanSantiagoYT/FNF-JS-Engine", popovers)
 
+    def test_popovers_use_the_layout_classes_the_css_targets(self):
+        """The stylesheet scopes frame sizing and fact-table layout by class,
+        so every generated popover must carry both of them."""
+        popovers = update_stats.render_popovers(self.top)
+        self.assertEqual(popovers.count('class="popover-frame"'), len(self.top))
+        self.assertEqual(popovers.count('class="popover-details"'), len(self.top))
+
     def test_language_meters_count_the_ranking(self):
         block = update_stats.render_language_meters(self.top)
         self.assertIn(">C++</label>", block)

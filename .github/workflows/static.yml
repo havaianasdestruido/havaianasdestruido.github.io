@@ -17,11 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -61,6 +57,19 @@ jobs:
         with:
           path: '.'
 
+  # Only the Pages branch may publish. Branch pushes still build and test
+  # (the job above), but the github-pages environment rejects any other ref,
+  # so attempting to deploy from a branch would just fail the run.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

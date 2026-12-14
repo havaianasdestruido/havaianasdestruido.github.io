@@ -1,0 +1,6 @@
+# Python bytecode (the CI runs the generator and tests in-place)
+__pycache__/
+*.pyc
+
+# Fetched at build time by .github/workflows/static.yml (sitemapping report)
+repos.json
