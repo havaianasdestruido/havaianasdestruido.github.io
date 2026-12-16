@@ -7,17 +7,18 @@
     "use strict";
 
     var SPACE = " ";
-    var SPEED = 60; // milliseconds between frames
+    var SPEED = 120; // milliseconds between frames
 
     var messages = [
-        "QUACK!! oops, i mean: meow! w-well, actually :nerd: it would be MEACK since my pfp is a cat but my name is PatoFlamejanteTV, so its.. both?!",
-        "UltimateQuack, now on the Internet!!",
-        "hi hi hi hi hi hi hi hi hi hi hi hi hi hi hih ih ih ihi hih ih ... ... ... does anyone really read this?",
-        "QUACK QUACK QUACK!!",
-        "asdfghjkl",
-        "meow :3",
-        "Certified Duck Moment\u2122",
-        "fun fact: this website is open-source!"
+        "Welcome!"
+        //"QUACK!! oops, i mean: meow! w-well, actually :nerd: it would be MEACK since my pfp is a cat but my name is PatoFlamejanteTV, so its.. both?!",
+        //"UltimateQuack, now on the Internet!!",
+        //"hi hi hi hi hi hi hi hi hi hi hi hi hi hi hih ih ih ihi hih ih ... ... ... does anyone really read this?",
+        //"QUACK QUACK QUACK!!",
+        //"asdfghjkl",
+        //"meow :3",
+        //"Certified Duck Moment\u2122",
+        //"fun fact: this website is open-source!"
     ];
 
     var queue = [];
