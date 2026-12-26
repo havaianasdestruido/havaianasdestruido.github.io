@@ -59,9 +59,13 @@ if (
   import(SNOWFALL_URL)
     .then((module) => {
       const Snowfall = module.default;
-      // Snow settles on the fieldset legends' boxes and the header.
-      const targets = document.querySelectorAll("fieldset, header");
-      new Snowfall([...targets], { ignoreTables: true });
+      // Snow settles on the fieldset boxes only. The header is not a
+      // target: on mobile it spans the whole width at the top, so it
+      // would catch every flake and leave no snow under the title.
+      // Tables are never targets either, and the fork ignores the main
+      // layout table by default.
+      const targets = document.querySelectorAll("fieldset");
+      new Snowfall([...targets]);
     })
     .catch(() => {
       // No snow is better than a broken page.
