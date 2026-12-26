@@ -36,6 +36,7 @@ import urllib.request
 
 DEFAULT_USER = "havaianasdestruido"
 DEFAULT_SITE = "index.html"
+DEFAULT_MOBILE_SITE = "index.mobile.html"
 DEFAULT_LIMIT = 5
 DEFAULT_SOURCE = (
     "https://api.github.com/repos/havaianasdestruido/sitemapping/contents/reports/repos.json?ref=main"
@@ -414,16 +415,6 @@ def main(argv: list[str] | None = None) -> int:
         if not top:
             raise UpdateError("no repositories were available to rank")
 
-        with open(args.site, encoding="utf-8") as handle:
-            document = handle.read()
-
-        document = replace_stat(
-            document, "public-repos", "__PUBLIC_REPOS__", human_number(profile.get("public_repos"))
-        )
-        document = replace_stat(
-            document, "followers", "__FOLLOWERS__", human_number(profile.get("followers"))
-        )
-
         blocks = {
             "legend": render_legend(top),
             "rows": render_rows(top),
@@ -432,13 +423,30 @@ def main(argv: list[str] | None = None) -> int:
             "snapshot": render_snapshot(top, generated_at),
         }
 
-        for name, replacement in blocks.items():
-            document = replace_block(document, name, replacement)
+        # The mobile page carries the same markers, so refresh it too
+        # whenever it sits next to the desktop page.
+        sites = [args.site]
+        if args.site == DEFAULT_SITE and os.path.exists(DEFAULT_MOBILE_SITE):
+            sites.append(DEFAULT_MOBILE_SITE)
 
-        temporary = args.site + ".tmp"
-        with open(temporary, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(document)
-        os.replace(temporary, args.site)
+        for site in sites:
+            with open(site, encoding="utf-8") as handle:
+                document = handle.read()
+
+            document = replace_stat(
+                document, "public-repos", "__PUBLIC_REPOS__", human_number(profile.get("public_repos"))
+            )
+            document = replace_stat(
+                document, "followers", "__FOLLOWERS__", human_number(profile.get("followers"))
+            )
+
+            for name, replacement in blocks.items():
+                document = replace_block(document, name, replacement)
+
+            temporary = site + ".tmp"
+            with open(temporary, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(document)
+            os.replace(temporary, site)
 
     except UpdateError as error:
         print(f"error: {error}", file=sys.stderr)
@@ -451,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
     for repo in top:
         print(f"  {repo.get('stars', 0):>4}★  {repo.get('name')}  ({repo.get('language') or 'unknown'})")
     print(f"Public repositories: {profile.get('public_repos')} · Followers: {profile.get('followers')}")
-    print(f"Updated {args.site}")
+    print(f"Updated {', '.join(sites)}")
     return 0
 
 
