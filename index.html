@@ -11,6 +11,11 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/theme.css">
 <!-- <script src="js/title-ticker.js" defer></script> -->
+<script>
+if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches && !/[?&]desktop=1/.test(location.search)) {
+  location.replace("index.mobile.html");
+}
+</script>
 <script src="js/popovers.js" defer></script>
 </head>
 
