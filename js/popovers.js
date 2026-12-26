@@ -1,3 +1,4 @@
+// Workaround so my website can run on IE
 (function () {
 "use strict";
 
