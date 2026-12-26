@@ -1,4 +1,4 @@
-// snowflakes.js — enables Snowfall (https://github.com/huamurui/Snowfall)
+// snowflakes.js — enables Snowfall-Gyro (https://github.com/havaianasdestruido/Snowfall-Gyro)
 // during winter for the visitor's hemisphere, and always during the
 // Christmas weeks (20-31 December).
 //
@@ -7,7 +7,7 @@
 // northern hemisphere.
 
 const SNOWFALL_URL =
-  "https://cdn.jsdelivr.net/gh/huamurui/Snowfall@main/snowfall.js";
+  "https://cdn.jsdelivr.net/gh/havaianasdestruido/Snowfall-Gyro@main/snowfall.js";
 
 // Time zones south of the equator (prefix match). Winter there runs
 // June-August instead of December-February.
@@ -61,7 +61,7 @@ if (
       const Snowfall = module.default;
       // Snow settles on the fieldset legends' boxes and the header.
       const targets = document.querySelectorAll("fieldset, header");
-      new Snowfall([...targets]);
+      new Snowfall([...targets], { ignoreTables: true });
     })
     .catch(() => {
       // No snow is better than a broken page.
